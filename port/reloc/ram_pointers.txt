@@ -1,0 +1,28 @@
+# The ROM's data words that hold an address in RAM, palette RAM or VRAM, for the relocated build
+# (docs/vita.md): config/data_pointers.txt lists only the pointers into the ROM.
+# Addresses only: no ROM content. Each line: first word, last word, step in bytes.
+#
+# Found by listing every aligned word of kururin.toml's [pointers] ranges whose value is an address
+# in one of those regions; the ones left out are bytes and halfwords that only look like one
+# (the values 1 and 2 repeated, sizes, counters), in tables the code reads by byte or halfword.
+0x0801CB68 0x0801CB68 4    # gIntrTableInit[1]: the serial handler's place in IWRAM
+0x08021058 0x0802107C 12   # m4a's music players (gMPlayTable): each MusicPlayerInfo
+0x0802105C 0x08021080 12   # and its tracks
+# The tile and palette animations ({source, destination, size}: Effect_AnimateCopies): each destination
+0x080C4C60 0x080C4DEC 12   # VRAM
+0x080C4EA0 0x080C4FF0 12   # VRAM
+0x080C50AC 0x080C51D8 12   # VRAM
+0x080C5244 0x080C52E0 12   # VRAM
+0x080C5348 0x080C53FC 12   # VRAM
+0x080C54BC 0x080C5660 12   # VRAM
+0x080C56E4 0x080C5804 12   # VRAM
+0x080C58C4 0x080C59CC 12   # VRAM
+0x080C5A7C 0x080C5BE4 12   # VRAM
+0x080C5CEC 0x080C5ECC 12   # VRAM
+0x080C5FFC 0x080C6080 12   # palette RAM
+0x080C60B0 0x080C60F8 12   # palette RAM
+0x080C6124 0x080C6148 12   # palette RAM
+0x080C6168 0x080C618C 12   # palette RAM
+0x080C61C0 0x080C61FC 12   # palette RAM
+0x080C622C 0x080C6268 12   # palette RAM
+0x080C6288 0x080C62AC 12   # palette RAM

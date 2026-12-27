@@ -1,0 +1,101 @@
+KURU KURU KURURIN  /  PS VITA 1.11
+One-code direct UDP for 2–4 players
+
+Install 1.11 on all Vitas. The title ID KURU00001 and save location are
+unchanged. Keep your existing ROM and save. For a first installation put
+your own European dump at ux0:data/kururin/baserom.gba.
+SHA-1 is 6025ef597db2684ae064ffe22b4fd1d37941f887.
+Save file is ux0:data/kururin/kururin.sav.
+
+TITLE SCREEN
+Press Select at the PS Vita title to show the port credits and GitHub
+address. Press Select or Circle to return. Start from the title opens the
+save selection screen. The multiplayer report remains in Versus.
+
+FIRST HARDWARE TEST
+Before installing, keep a separate copy of your existing kururin.sav.
+Install the VPK using VitaShell. It replaces the KURU00001 app. Data
+stays under ux0:data/kururin/. The ROM is not part of this package.
+
+1. Launch the game and confirm it fills the screen. Check for clear sound
+   and test the D-pad and left stick during Training 1.
+2. Finish a stage, return to a menu and wait a few seconds. Close and
+   reopen the game and confirm the progress is there. After a subsequent
+   save the previous complete file should be kururin.sav.bak. If the
+   main file is missing or truncated, the game tries the backup. This
+   cannot detect arbitrary damage to a file that has the correct size.
+3. In Versus, try tapping Join UDP. Test the keypad with touch or hold
+   the D-pad to move across it. Correct a typo by tapping a character
+   or moving with L and R, then type its replacement. Square deletes.
+   Circle cancels. The last character attempts to join automatically.
+4. First try two Vitas on the same Wi-Fi and look for LOCAL WI-FI.
+   Then try different connections and look for OVER THE INTERNET.
+   Follow Quick Start. Try steering in opposite directions and finishing
+   a race. Check the return to the menu after one Vita disconnects.
+5. On the Play Together menu press Select after the session. Photograph
+   the Connection Report before starting another room or quitting.
+   It shows the last UDP session in memory only. Retransmissions are
+   repeats, not a measured loss percentage. Max wait measures a local
+   wait for a game record, not network ping. No IP or code is displayed.
+6. If reporting trouble, include the build, Vita model, host or guest,
+   connection mode and exact point of failure. For launch errors also
+   check ux0:data/kururin/kururin.log. Do not share your ROM or code.
+
+QUICK START
+1. Open a save and select Versus, two steps right from Adventure.
+2. One player selects Host UDP and sends the 16-character code privately
+   to the other players. The host never enters a guest code.
+3. Everyone else selects Join UDP and types that same code with D-pad
+   and Cross. Skip spaces. Square erases. The last character connects.
+   Use these same steps whether friends are beside you or far away.
+   The host sees the number of local and internet guests separately.
+4. Check the player count, including the host. The host presses Start
+   when everyone is in the room. Open a fresh room after five minutes.
+5. The host selects the match and course. Each player selects settings
+   and presses Cross to ready up. Late joins are disabled.
+6. Circle cancels in the lobby. During play, Start + Select disconnects.
+   Losing any connection during a match ends the session for everyone.
+
+The whole picture fills 960 by 544. Move with the D-pad or left stick.
+Cross is A. Square or Circle is B. Start, Select, L and R map directly.
+
+CONNECTIONS AND PRIVACY
+Host UDP asks Cloudflare and Google STUN for the host's public UDP
+endpoint. This requires internet access even when guests are nearby.
+Guests first look for the matching host on the local network by sending
+a random discovery question on UDP 34719. The code itself is not sent in
+the broadcast. A matching local response selects a local UDP connection.
+If that fails, Join UDP tries the public endpoint. A room can accept
+local and internet guests independently. No relay, matchmaking
+server, manual IP entry or router mapping is used by this mode.
+The session code encodes the host IP, port, session tag and a typing
+check. Keep it private. Player addresses are visible to connected peers.
+Traffic is unencrypted. Only play with trusted people. The host should
+close the room if the count is unexpected.
+
+If a guest sees NO HOST REPLY after 20 seconds, check the code or have a
+different player host. The host network must pass the first incoming
+packet from each guest. STUN alone cannot ensure that. Some routers,
+carrier-grade NATs, mobile hotspots and firewalls block this path.
+
+ALTERNATIVES
+Exchange Codes is the earlier two-way UDP mode. The host selects Cross,
+guests select Triangle. Swap codes privately between host and each guest.
+Both sides send packets to open a path. No relay or router rule is used.
+If STUN is unavailable or Wi-Fi blocks broadcast, the older local TCP
+mode is under Other Modes, Host on Wi-Fi and Join with Code. Networks
+with client isolation may block both local modes.
+Other Modes also retains the previous Host Online TCP option. Only that
+legacy internet mode requests temporary gateway mappings. It is separate
+from Host UDP and is never invoked automatically.
+
+BUILD
+Run bash build.sh in WSL with VitaSDK, SDL2, make and Python 3.11 or later.
+Set VITASDK if it is outside ~/gsvita/vitasdk. The output is Kururin.vpk.
+The optional single-player replay uses REPLAY_FLAGS=-DVITA_REPLAY and
+training.txt copied as ux0:data/kururin/input.txt. This replaces live
+input and exits at the end. Rebuild without the flag for normal play.
+
+Launcher images are included in port/shell. To regenerate them optionally run python3 port/livearea.py with Pillow installed.
+
+
