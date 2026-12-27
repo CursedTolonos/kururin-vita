@@ -13,7 +13,7 @@ int main(int argc,char **argv) {
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
     SceCtrlData startup = {0};
     sceCtrlPeekBufferPositive(0, &startup, 1);
-    VitaHalfRefresh = (startup.buttons & SCE_CTRL_LTRIGGER) != 0;
+    VitaHalfRefresh = (startup.buttons & SCE_CTRL_RTRIGGER) == 0;
     char *args[]={"kururin","--rom","ux0:data/kururin/baserom.gba","--save","ux0:data/kururin/kururin.sav",NULL};
 #ifdef VITA_REPLAY
     char *test[]={"kururin","--rom","ux0:data/kururin/baserom.gba","--inputs","ux0:data/kururin/input.txt","--video","ux0:data/kururin/frames.txt","--shot","1700","--shot-dir","ux0:data/kururin",NULL};
@@ -45,19 +45,23 @@ uint16_t Port_GamepadButtonBits(int button){return 0;}
 #include <psp2/display.h>
 // A late game step never triggers a burst of immediate presents.
 void VitaWaitFrame(int draw) {
-    static unsigned next, displayParity;
+    static unsigned next;
     static int started;
+    // In half-rate mode, let the inexpensive intermediate logic step run
+    // immediately. The following drawn frame shares the same 33 ms budget.
+    if (VitaHalfRefresh && !draw) return;
     unsigned now = sceDisplayGetVcount();
+    unsigned interval = VitaHalfRefresh ? 2 : 1;
     if (!started) {
-        next = now + 1;
-        displayParity = (next & 1u) ^ !draw;
+        next = now + interval;
         started = 1;
     }
-    if ((int)(now - next) > 0) next = now;
-    if (VitaHalfRefresh && (next & 1u) != (displayParity ^ !draw)) ++next;
+    // A missed deadline consumes whole presentation intervals.
+    // Never present twice in the same refresh.
+    while ((int)(now - next) >= 0) next += interval;
     while ((int)(next - now) > 0) {
         if (sceDisplayWaitVblankStart() < 0) break;
         now = sceDisplayGetVcount();
     }
-    ++next;
+    next += interval;
 }

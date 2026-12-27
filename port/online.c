@@ -209,7 +209,7 @@ static void page(const char *title,const char *hint){
     box(0,0,960,544,INK);
     box(0,0,960,8,MINT);
     label(52,42,3,MINT,"KURURIN  /  VERSUS");
-    label(802,42,3,FADE,"V1.13");
+    label(802,42,3,FADE,"V1.14");
     label(52,90,6,WHITE,title);
     box(52,470,856,2,0x354570);
     label(52,493,3,FADE,hint);

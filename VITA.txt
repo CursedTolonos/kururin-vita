@@ -1,7 +1,7 @@
-KURU KURU KURURIN  /  PS VITA 1.13
+KURU KURU KURURIN  /  PS VITA 1.14
 One-code direct UDP for 2–4 players
 
-Install 1.13 on all Vitas. The title ID KURU00001 and save location are
+Install 1.14 on all Vitas. The title ID KURU00001 and save location are
 unchanged. Keep your existing ROM and save. For a first installation put
 your own European dump at ux0:data/kururin/baserom.gba.
 SHA-1 is 6025ef597db2684ae064ffe22b4fd1d37941f887.

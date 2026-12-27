@@ -16,6 +16,7 @@ Version 1.12 uses a native MP2K player adapted from [agbplay](https://github.com
 
 Build on Linux or WSL with VitaSDK, its SDL2 package, GNU Make, Python 3.11 or newer, and Bash. Set VITASDK to the SDK installation and run `bash build.sh`. The build produces Kururin.vpk. For software licenses and upstream notices see NOTICE.md, LICENSE, LICENSES, and port/mp2k/NOTICE.md.
 
-## Display pacing in 1.13
 
-Launch normally for 60 fps. For 30 fps, hold the left shoulder button while starting the game and keep it held until the title appears. The choice lasts for the session. Both modes use the Vita display refresh as their clock. Half-rate drawing preserves game updates and input polling on each refresh.
+## Display pacing
+
+Launch normally for 30 fps. Hold R during startup to try 60 fps. Two game updates share each 30 fps presentation budget.
