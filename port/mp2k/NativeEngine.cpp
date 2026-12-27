@@ -48,7 +48,7 @@ void m4aSoundInit() {
     AgbplaySoundMode output;
     output.resamplerTypeNormal=ResamplerType::LINEAR;
     output.resamplerTypeFixed=ResamplerType::LINEAR;
-    engine=std::make_unique<MP2KContext>(53520,-1,*image,mode,output,songs,players);
+    engine=std::make_unique<MP2KContext>(26760,-1,*image,mode,output,songs,players);
     fades={}; enabled=true;
 }
 void m4aSoundVSync() {}

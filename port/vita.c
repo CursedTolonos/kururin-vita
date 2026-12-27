@@ -6,10 +6,14 @@
 unsigned int _newlib_heap_size_user = 32*1024*1024;
 unsigned int sceUserMainThreadStackSize = 1024*1024;
 extern int game_main(int,char**);
+int VitaHalfRefresh;
 int main(int argc,char **argv) {
     scePowerSetArmClockFrequency(444);
     sceIoMkdir("ux0:data/kururin",0777);
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
+    SceCtrlData startup = {0};
+    sceCtrlPeekBufferPositive(0, &startup, 1);
+    VitaHalfRefresh = (startup.buttons & SCE_CTRL_LTRIGGER) != 0;
     char *args[]={"kururin","--rom","ux0:data/kururin/baserom.gba","--save","ux0:data/kururin/kururin.sav",NULL};
 #ifdef VITA_REPLAY
     char *test[]={"kururin","--rom","ux0:data/kururin/baserom.gba","--inputs","ux0:data/kururin/input.txt","--video","ux0:data/kururin/frames.txt","--shot","1700","--shot-dir","ux0:data/kururin",NULL};
@@ -37,3 +41,23 @@ uint16_t Port_GamepadBits(void *controller){return 0;}
 uint16_t Port_KeyBits(int32_t key){return 0;}
 uint16_t Port_GamepadButtonBits(int button){return 0;}
 
+
+#include <psp2/display.h>
+// A late game step never triggers a burst of immediate presents.
+void VitaWaitFrame(int draw) {
+    static unsigned next, displayParity;
+    static int started;
+    unsigned now = sceDisplayGetVcount();
+    if (!started) {
+        next = now + 1;
+        displayParity = (next & 1u) ^ !draw;
+        started = 1;
+    }
+    if ((int)(now - next) > 0) next = now;
+    if (VitaHalfRefresh && (next & 1u) != (displayParity ^ !draw)) ++next;
+    while ((int)(next - now) > 0) {
+        if (sceDisplayWaitVblankStart() < 0) break;
+        now = sceDisplayGetVcount();
+    }
+    ++next;
+}

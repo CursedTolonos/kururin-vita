@@ -10,6 +10,6 @@ $(OUT)/vita.o $(OUT)/online.o: $(OUT)/%.o: port/%.c
 	$(CC) $(PORT_CFLAGS) $(RELOC) $(REPLAY_FLAGS) -c $< -o $@
 vita: $(OBJS)
 	python3 port/tools/gen_port_tables.py --nm arm-vita-eabi-nm --reloc $(OUT)/reloc $(OBJS)
-	$(CC) $(PORT_CFLAGS) $(RELOC) $(OUT)/reloc/port_tables.c $(OUT)/reloc/gba_symbols.S $(OBJS) mp2k/libnativeaudio.a -lstdc++ $(LIBS) -lScePower_stub -lSceNet_stub -lSceNetCtl_stub -Wl,-q -o $(OUT)/game.elf
+	$(CC) $(PORT_CFLAGS) $(RELOC) $(OUT)/reloc/port_tables.c $(OUT)/reloc/gba_symbols.S $(OBJS) mp2k/libnativeaudio.a -lstdc++ $(LIBS) -lSceDisplay_stub -lScePower_stub -lSceNet_stub -lSceNetCtl_stub -Wl,-q -o $(OUT)/game.elf
 
 

@@ -119,19 +119,6 @@ void SoundMixer::Process()
         fadeMicroframesLeft--;
     }
 
-    for (MP2KPlayer &player : ctx.players) {
-        for (MP2KTrack &trk : player.tracks) {
-            const float masterStep = (masterTo - masterFrom) * margs.samplesPerBufferInv;
-            float masterLevel = masterFrom;
-            for (size_t i = 0; i < samplesPerBuffer; i++) {
-                trk.audioBuffer[i].left *= masterLevel;
-                trk.audioBuffer[i].right *= masterLevel;
-
-                masterLevel += masterStep;
-            }
-        }
-    }
-
     /* 8. master mixdown */
     for (MP2KPlayer &player : ctx.players) {
         for (MP2KTrack &trk : player.tracks) {
@@ -140,9 +127,12 @@ void SoundMixer::Process()
 
             const float volume = NativePlayerVolume(player.playerIdx);
             assert(ctx.masterAudioBuffer.size() == trk.audioBuffer.size());
+            float level = masterFrom * volume;
+            const float step = (masterTo - masterFrom) * volume * margs.samplesPerBufferInv;
             for (size_t i = 0; i < ctx.masterAudioBuffer.size(); i++) {
-                ctx.masterAudioBuffer[i].left += trk.audioBuffer[i].left * volume;
-                ctx.masterAudioBuffer[i].right += trk.audioBuffer[i].right * volume;
+                ctx.masterAudioBuffer[i].left += trk.audioBuffer[i].left * level;
+                ctx.masterAudioBuffer[i].right += trk.audioBuffer[i].right * level;
+                level += step;
             }
         }
     }

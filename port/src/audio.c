@@ -40,8 +40,8 @@
 #include <string.h>
 
 #define CYCLES_PER_FRAME 280896u
-#define SAMPLES_PER_FRAME 896u
-#define OUTPUT_RATE 53516  // 896 x 59.7275 Hz
+#define SAMPLES_PER_FRAME 448u
+#define OUTPUT_RATE 26758  // 448 x 59.7275 Hz
 #define RING_SIZE 32768                      // stereo samples (~0.6 s; a power of two)
 #define START_TARGET (int)(SAMPLES_PER_FRAME * 4)  // ~67 ms
 #define MAX_TARGET (int)(SAMPLES_PER_FRAME * 6)  // ~100 ms
@@ -124,7 +124,8 @@ static void callback(void *user, Uint8 *stream, int len) {
         first = now, called = true;
     else if (now - first >= 5)
         SDL_AtomicSet(&sRunning, 1);
-    burst = now - last < 2 ? burst + want : want;
+    int sourceSamples = (want * OUTPUT_RATE + 47999) / 48000;
+    burst = now - last < 2 ? burst + sourceSamples : sourceSamples;
     last = now;
     if (burst > SDL_AtomicGet(&sBurst))
         SDL_AtomicSet(&sBurst, burst);
@@ -140,8 +141,8 @@ static void callback(void *user, Uint8 *stream, int len) {
         else if (error > 448) error -= 448;
         else error = 0;
         int goal = error / 2;
-        if (goal < -800) goal = -800;
-        if (goal > 800) goal = 800;
+        if (goal < -200) goal = -200;
+        if (goal > 200) goal = 200;
         trim += (goal - trim) / 8;
         uint32_t r = (uint32_t)SDL_AtomicGet(&sRingRead);
         while (n < want && have >= 2) {
@@ -328,7 +329,7 @@ int64_t Port_AudioPacing(uint64_t ticksPerFrame) {
     if (adjust < -0.002)
         adjust = -0.002;
     // Refill promptly after a late frame without permanently changing the game speed.
-    if (Port_AudioLow() && adjust < 0.0) adjust = -0.02;
+    // Small clock drift is already handled by the resampler.
     return (int64_t)(adjust * (double)ticksPerFrame);
 }
 

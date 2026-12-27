@@ -279,7 +279,7 @@ static void openWindow(void) {
     sNextFrameTime = SDL_GetPerformanceCounter();
 }
 
-static bool skipPresentForAudio;
+static bool skipDisplayFrame;
 extern bool Port_AudioLow(void);
 static void present(void) {
     if (SDL_UpdateTexture(sTexture, NULL, gPortScreen, 240 * sizeof(uint32_t))) Port_Die("Frame upload failed: %s", SDL_GetError());
@@ -366,16 +366,11 @@ static void pumpWindow(void) {
         if (sPads[i])
             keys |= Port_GamepadBits(sPads[i]);
     sWindowKeys = keys;
-    if (!skipPresentForAudio) present();
-    // The GBA's frame rate, 59.73 Hz (280896 cycles of 16.78 MHz).
-    uint64_t freq = SDL_GetPerformanceFrequency();
-    uint64_t ticks = freq * 280896 / 16777216;
-    sNextFrameTime += ticks + Port_AudioPacing(ticks);  // kept in step with the sound device
-    uint64_t now = SDL_GetPerformanceCounter();
-    if (now < sNextFrameTime)
-        SDL_Delay((uint32_t)((sNextFrameTime - now) * 1000 / freq));
-    else if (now - sNextFrameTime > 2 * ticks)
-        sNextFrameTime = now; // Recover small delays, discard long stalls.
+    // Pace logic from the display clock. Present on every second refresh.
+    extern void VitaWaitFrame(int draw);
+    (void)Port_AudioPacing(0); // Keep the audio-device diagnostics active.
+    VitaWaitFrame(!skipDisplayFrame);
+    if (!skipDisplayFrame) present();
 }
 
 // --- the frame boundary -----------------------------------------------------------------------
@@ -467,8 +462,9 @@ bool Port_LagFrame(bool *irq) {
 }
 
 bool Port_WantPixels(void) {
-    skipPresentForAudio = (sFrame & 1) && Port_AudioLow() && !wantVideo(sFrame);
-    return (!gPortOptions.headless && !skipPresentForAudio) || wantVideo(sFrame);
+    extern int VitaHalfRefresh;
+    skipDisplayFrame = VitaHalfRefresh && ((sFrame & 1) != 0);
+    return (!gPortOptions.headless && !skipDisplayFrame) || wantVideo(sFrame);
 }
 
 #ifdef KURU_NET
