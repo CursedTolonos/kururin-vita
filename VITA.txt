@@ -24,7 +24,7 @@ stays under ux0:data/kururin/. The ROM is not part of this package.
    save the previous complete file should be kururin.sav.bak. If the
    main file is missing or truncated, the game tries the backup. This
    cannot detect arbitrary damage to a file that has the correct size.
-3. In Versus, try tapping Join UDP. Test the keypad with touch or hold
+3. In Versus, try tapping Join a Room. Test the keypad with touch or hold
    the D-pad to move across it. Correct a typo by tapping a character
    or moving with L and R, then type its replacement. Square deletes.
    Circle cancels. The last character attempts to join automatically.
@@ -43,9 +43,9 @@ stays under ux0:data/kururin/. The ROM is not part of this package.
 
 QUICK START
 1. Open a save and select Versus, two steps right from Adventure.
-2. One player selects Host UDP and sends the 16-character code privately
+2. One player selects Create a Room and sends the 16-character code privately
    to the other players. The host never enters a guest code.
-3. Everyone else selects Join UDP and types that same code with D-pad
+3. Everyone else selects Join a Room and types that same code with D-pad
    and Cross. Skip spaces. Square erases. The last character connects.
    Use these same steps whether friends are beside you or far away.
    The host sees the number of local and internet guests separately.
@@ -60,12 +60,12 @@ The whole picture fills 960 by 544. Move with the D-pad or left stick.
 Cross is A. Square or Circle is B. Start, Select, L and R map directly.
 
 CONNECTIONS AND PRIVACY
-Host UDP asks Cloudflare and Google STUN for the host's public UDP
+Create a Room asks Cloudflare and Google STUN for the host's public UDP
 endpoint. This requires internet access even when guests are nearby.
 Guests first look for the matching host on the local network by sending
 a random discovery question on UDP 34719. The code itself is not sent in
 the broadcast. A matching local response selects a local UDP connection.
-If that fails, Join UDP tries the public endpoint. A room can accept
+If that fails, Join a Room tries the public endpoint. A room can accept
 local and internet guests independently. No relay, matchmaking
 server, manual IP entry or router mapping is used by this mode.
 The session code encodes the host IP, port, session tag and a typing
@@ -87,7 +87,7 @@ mode is under Other Modes, Host on Wi-Fi and Join with Code. Networks
 with client isolation may block both local modes.
 Other Modes also retains the previous Host Online TCP option. Only that
 legacy internet mode requests temporary gateway mappings. It is separate
-from Host UDP and is never invoked automatically.
+from Create a Room and is never invoked automatically.
 
 BUILD
 Run bash build.sh in WSL with VitaSDK, SDL2, make and Python 3.11 or later.
