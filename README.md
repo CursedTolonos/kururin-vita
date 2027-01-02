@@ -19,4 +19,4 @@ Build on Linux or WSL with VitaSDK, its SDL2 package, GNU Make, Python 3.11 or n
 
 ## Display pacing
 
-Launch normally for 30 fps. Hold R during startup to try 60 fps. Two game updates share each 30 fps presentation budget.
+Launch normally for 30 fps. The game uses a stable 30 fps mode. Two game updates share each 30 fps presentation budget.

@@ -3,17 +3,18 @@
 #include <psp2/io/stat.h>
 #include <stdio.h>
 #include <psp2/power.h>
+#include <psp2/kernel/threadmgr.h>
 unsigned int _newlib_heap_size_user = 32*1024*1024;
 unsigned int sceUserMainThreadStackSize = 1024*1024;
 extern int game_main(int,char**);
 int VitaHalfRefresh;
+int VitaFast60;
 int main(int argc,char **argv) {
     scePowerSetArmClockFrequency(444);
     sceIoMkdir("ux0:data/kururin",0777);
     sceCtrlSetSamplingMode(SCE_CTRL_MODE_ANALOG);
-    SceCtrlData startup = {0};
-    sceCtrlPeekBufferPositive(0, &startup, 1);
-    VitaHalfRefresh = (startup.buttons & SCE_CTRL_RTRIGGER) == 0;
+    VitaHalfRefresh = 1;
+    VitaFast60 = !VitaHalfRefresh;
     char *args[]={"kururin","--rom","ux0:data/kururin/baserom.gba","--save","ux0:data/kururin/kururin.sav",NULL};
 #ifdef VITA_REPLAY
     char *test[]={"kururin","--rom","ux0:data/kururin/baserom.gba","--inputs","ux0:data/kururin/input.txt","--video","ux0:data/kururin/frames.txt","--shot","1700","--shot-dir","ux0:data/kururin",NULL};
